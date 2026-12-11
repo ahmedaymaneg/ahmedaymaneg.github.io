@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بطاقة رقمية — تواصل وروابط</title>
+<meta name="description" content="نموذج صفحة تواصل: بطاقة رقمية، روابط، تحميل جهة اتصال، ونموذج رسالة يوصل على واتساب.">
+<meta name="theme-color" content="#0a0a12">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08080f;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.1);--txt:#f2f2f7;--mut:#9a9ab0;--a1:#7c5cff;--a2:#22d3ee;--a3:#ff6b9d}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--txt);font-family:Cairo,system-ui,sans-serif;line-height:1.8;min-height:100vh;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;background:
+ radial-gradient(50% 40% at 50% 0%,rgba(124,92,255,.28),transparent 70%),
+ radial-gradient(40% 35% at 10% 30%,rgba(34,211,238,.14),transparent 70%),
+ radial-gradient(45% 40% at 95% 70%,rgba(255,107,157,.14),transparent 70%)}
+a{color:inherit;text-decoration:none}
+.wrap{position:relative;z-index:2;max-width:520px;margin:auto;padding:0 18px 40px}
+.demo-bar{position:relative;z-index:3;background:rgba(0,0,0,.35);border-bottom:1px solid var(--line);font-size:12px;color:var(--mut)}
+.demo-bar .in{max-width:520px;margin:auto;padding:0 18px;display:flex;justify-content:space-between;align-items:center;height:38px;gap:8px}
+.demo-bar a{color:#b6a9ff}.demo-bar b{color:#fff}
+header{text-align:center;padding:38px 0 22px}
+.ava{width:96px;height:96px;border-radius:50%;margin:0 auto 14px;background:linear-gradient(140deg,var(--a1),var(--a2));display:grid;place-items:center;font-size:34px;font-weight:900;color:#0b0b12;box-shadow:0 18px 50px -18px rgba(124,92,255,.9);border:2px solid rgba(255,255,255,.18)}
+h1{font-size:1.45rem;font-weight:900;letter-spacing:-.4px}
+.role{color:var(--mut);font-size:13.5px;margin-top:2px}
+.status{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:5px 13px;border-radius:999px;background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.3);color:#7ef0bd;font-size:12px;font-weight:700}
+.status i{width:7px;height:7px;border-radius:50%;background:#3ddc97;box-shadow:0 0 10px #3ddc97;font-style:normal}
+.links{display:grid;gap:9px;margin-top:22px}
+.link{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:15px;background:var(--card);border:1px solid var(--line);transition:.22s;backdrop-filter:blur(10px)}
+.link:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.08)}
+.link i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:16px;flex:0 0 auto}
+.link .t{flex:1;min-width:0}
+.link b{display:block;font-size:14px;font-weight:800}
+.link small{color:var(--mut);font-size:11.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.link .ar{color:var(--mut);font-size:15px}
+.wa i{background:rgba(37,211,102,.16);color:#25d366}
+.gh i{background:rgba(255,255,255,.1);color:#fff}
+.pf i{background:rgba(124,92,255,.18);color:#b6a9ff}
+.em i{background:rgba(34,211,238,.16);color:#67e8f9}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 14px;border-radius:13px;font-weight:800;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;font-family:inherit;transition:.2s}
+.btn:hover{background:rgba(255,255,255,.09)}
+.btn.p{background:linear-gradient(135deg,var(--a1),var(--a2));color:#0b0b12;border-color:transparent}
+.card{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;backdrop-filter:blur(10px)}
+.card h2{font-size:15px;margin-bottom:4px}
+.card p.h{color:var(--mut);font-size:12.5px;margin-bottom:14px}
+label{display:block;font-size:12px;font-weight:700;color:#c9c9de;margin-bottom:5px}
+input,textarea{width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--txt);font-family:inherit;font-size:13.5px;transition:.15s}
+input:focus,textarea:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 3px rgba(124,92,255,.18)}
+textarea{min-height:76px;resize:vertical}
+.field{margin-bottom:11px}
+.field.bad input,.field.bad textarea{border-color:#ff6b6b}
+.err{display:none;color:#ff8f8f;font-size:11.5px;margin-top:4px}
+.field.bad .err{display:block}
+.sent{display:none;text-align:center;padding:12px 0}
+.sent.show{display:block}
+.sent i{width:44px;height:44px;border-radius:50%;background:rgba(61,220,151,.15);color:#3ddc97;display:grid;place-items:center;margin:0 auto 10px;font-style:normal;font-size:20px}
+.sent b{display:block;font-size:14px}
+.sent small{color:var(--mut);font-size:12px}
+footer{text-align:center;color:var(--mut);font-size:11.5px;margin-top:26px;line-height:1.9}
+.toast{position:fixed;inset-inline:0;bottom:22px;z-index:50;display:flex;justify-content:center;pointer-events:none}
+.toast span{background:rgba(20,20,32,.96);border:1px solid var(--line);color:#fff;padding:9px 18px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;transform:translateY(10px);transition:.25s}
+.toast.on span{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="demo-bar"><div class="in"><span>نموذج من أعمال <b>أحمد أيمن</b></span><a href="../index.html">رجوع للبورتفوليو ←</a></div></div>
+
+<div class="wrap">
+  <header>
+    <div class="ava">أ</div>
+    <h1>أحمد أيمن</h1>
+    <div class="role">مطوّر ألعاب وتطبيقات · مصر</div>
+    <div class="status"><i></i> متاح لمشاريع جديدة</div>
+  </header>
+
+  <div class="links">
+    <a class="link wa" href="https://wa.me/201217751615?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D8%B7%D8%A7%D9%82%D8%A9%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AA%D9%83%D9%84%D9%85%20%D9%85%D8%B9%D8%A7%D9%83" target="_blank" rel="noopener">
+      <i>✆</i><div class="t"><b>واتساب</b><small>أسرع طريقة للوصول ليّا</small></div><span class="ar">←</span>
+    </a>
+    <a class="link pf" href="../index.html">
+      <i>◆</i><div class="t"><b>البورتفوليو</b><small>شغلي ونماذج حية</small></div><span class="ar">←</span>
+    </a>
+    <a class="link gh" href="https://github.com/ahmedaymaneg" target="_blank" rel="noopener">
+      <i>⌥</i><div class="t"><b>GitHub</b><small>ahmedaymaneg</small></div><span class="ar">←</span>
+    </a>
+    <a class="link em" href="mailto:ahmedaymaneg@users.noreply.github.com">
+      <i>✉</i><div class="t"><b>إيميل</b><small>للمشاريع والعروض المكتوبة</small></div><span class="ar">←</span>
+    </a>
+  </div>
+
+  <div class="actions">
+    <button class="btn p" id="vcard">＋ أضفني لجهات الاتصال</button>
+    <button class="btn" id="share">مشاركة البطاقة</button>
+  </div>
+
+  <div class="card">
+    <h2>ابعت رسالة</h2>
+    <p class="h">اكتب اللي محتاجه وهيوصلك على واتساب فوراً.</p>
+    <form id="form" novalidate>
+      <div class="field" id="f-name"><label for="name">اسمك</label><input id="name" placeholder="مثال: محمد"><div class="err">اكتب اسمك</div></div>
+      <div class="field" id="f-msg"><label for="msg">رسالتك</label><textarea id="msg" placeholder="عايز موقع لمحل..."></textarea><div class="err">اكتب رسالة (١٠ حروف على الأقل)</div></div>
+      <button class="btn p" style="width:100%" type="submit">ابعت على واتساب</button>
+    </form>
+    <div class="sent" id="sent"><i>✓</i><b>تم تجهيز رسالتك</b><small>هتفتحلك محادثة واتساب فيها الرسالة جاهزة</small></div>
+  </div>
+
+  <footer>نموذج تجريبي — صُمم وبُرمج بواسطة أحمد أيمن<br>البطاقة دي بتشتغل كملف جهة اتصال على أي موبايل</footer>
+</div>
+
+<div class="toast" id="toast"><span id="toastText"></span></div>
+
+<script>
+const $ = s => document.querySelector(s);
+function toast(msg){
+  $("#toastText").textContent = msg;
+  $("#toast").classList.add("on");
+  clearTimeout(window.__t);
+  window.__t = setTimeout(()=>$("#toast").classList.remove("on"), 1900);
+}
+
+// real vCard download
+$("#vcard").onclick = ()=>{
+  const vcf = [
+    "BEGIN:VCARD","VERSION:3.0",
+    "N:أيمن;أحمد;;;","FN:أحمد أيمن",
+    "TEL;TYPE=CELL:+201217751615",
+    "URL:https://ahmedaymaneg.github.io/",
+    "NOTE:مطوّر ألعاب وتطبيقات",
+    "END:VCARD"
+  ].join("\r\n");
+  const blob = new Blob(["\ufeff"+vcf], {type:"text/vcard;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "ahmed-ayman.vcf";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
+  toast("تم تنزيل جهة الاتصال");
+};
+
+$("#share").onclick = async ()=>{
+  const data = {title:"أحمد أيمن", text:"مطوّر ألعاب وتطبيقات", url:location.href};
+  if(navigator.share){
+    try { await navigator.share(data); return; } catch(e){}
+  }
+  try { await navigator.clipboard.writeText(location.href); toast("تم نسخ اللينك"); }
+  catch(e){ toast("انسخ اللينك من شريط العنوان"); }
+};
+
+$("#form").addEventListener("submit", e=>{
+  e.preventDefault();
+  const name = $("#name").value.trim(), msg = $("#msg").value.trim();
+  const badName = name.length < 2, badMsg = msg.length < 10;
+  $("#f-name").classList.toggle("bad", badName);
+  $("#f-msg").classList.toggle("bad", badMsg);
+  if(badName || badMsg) return;
+  const text = `السلام عليكم أحمد،\nأنا ${name}.\n${msg}`;
+  window.open("https://wa.me/201217751615?text="+encodeURIComponent(text), "_blank");
+  $("#form").style.display = "none";
+  $("#sent").classList.add("show");
+});
+</script>
+</body>
+</html>
