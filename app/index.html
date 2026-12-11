@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سجل المباريات — تتبع نتايجك وإحصائياتك</title>
+<meta name="description" content="تطبيق صغير لتسجيل مبارياتك: انتصارات، تعادلات، خسائر، معدل الفوز، وفورمة آخر ٥ مباريات.">
+<meta name="theme-color" content="#07090d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090d;--card:#0f141c;--card2:#0b1017;--line:rgba(255,255,255,.08);--txt:#e9eef5;--mut:#8b97a9;--g:#37e08a;--y:#ffcf5c;--r:#ff5f57;--c:#2ad2f0;--r2:18px}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--txt);font-family:Cairo,system-ui,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 85% 0%,rgba(55,224,138,.10),transparent 65%),radial-gradient(50% 40% at 5% 40%,rgba(42,210,240,.08),transparent 65%)}
+a{color:inherit;text-decoration:none}
+.wrap{position:relative;z-index:2;max-width:900px;margin:auto;padding:0 clamp(14px,4vw,24px) 40px}
+.demo-bar{position:relative;z-index:3;background:#04060a;border-bottom:1px solid var(--line);font-size:12px;color:var(--mut)}
+.demo-bar .in{max-width:900px;margin:auto;padding:0 clamp(14px,4vw,24px);display:flex;justify-content:space-between;align-items:center;height:38px;gap:8px}
+.demo-bar a{color:var(--g)}.demo-bar b{color:#fff}
+header{padding:28px 0 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}
+.brand i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--g),var(--c));display:grid;place-items:center;color:#04120b;font-style:normal;font-weight:900;font-size:15px}
+.hint{margin-inline-start:auto;font-size:12px;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px}
+.stat b{display:block;font-family:"Space Grotesk",sans-serif;font-size:24px;font-weight:700;line-height:1.2}
+.stat span{font-size:11.5px;color:var(--mut)}
+.stat.w b{color:var(--g)}.stat.d b{color:var(--y)}.stat.l b{color:var(--r)}
+.panel{background:linear-gradient(175deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--r2);padding:16px;margin-bottom:14px}
+.panel h2{font-size:14px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.panel h2 span{font-size:11px;color:var(--mut);font-weight:600}
+.form{display:grid;grid-template-columns:1.4fr .7fr .7fr auto;gap:8px;align-items:end}
+.field label{display:block;font-size:11.5px;color:var(--mut);margin-bottom:4px;font-weight:700}
+input{width:100%;padding:10px 11px;border-radius:10px;border:1px solid var(--line);background:#080c12;color:var(--txt);font-family:inherit;font-size:13.5px}
+input:focus{outline:none;border-color:rgba(55,224,138,.5);box-shadow:0 0 0 3px rgba(55,224,138,.12)}
+input[type=number]{text-align:center;font-family:"Space Grotesk",sans-serif;font-weight:700}
+.btn{border:0;border-radius:11px;padding:11px 18px;font-family:inherit;font-weight:800;font-size:13.5px;cursor:pointer;background:linear-gradient(135deg,var(--g),var(--c));color:#04120b;transition:.2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--mut);font-weight:700}
+.btn.ghost:hover{color:var(--txt);border-color:rgba(255,255,255,.2)}
+.rowtop{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.chips{display:flex;gap:6px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:999px;padding:5px 13px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.chip.on{background:rgba(55,224,138,.14);border-color:rgba(55,224,138,.4);color:#9ff0c4}
+.rowtop .btn.ghost{margin-inline-start:auto;font-size:12px;padding:7px 12px}
+.form5{display:flex;gap:4px;margin-top:8px}
+.form5 i{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:900}
+.form5 .W{background:rgba(55,224,138,.16);color:var(--g);border:1px solid rgba(55,224,138,.35)}
+.form5 .D{background:rgba(255,207,92,.14);color:var(--y);border:1px solid rgba(255,207,92,.3)}
+.form5 .L{background:rgba(255,95,87,.14);color:var(--r);border:1px solid rgba(255,95,87,.3)}
+.matches{display:grid;gap:8px}
+.m{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;transition:.2s}
+.m:hover{border-color:rgba(255,255,255,.16)}
+.res{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:13px;flex:0 0 auto;font-family:"Space Grotesk",sans-serif}
+.res.W{background:rgba(55,224,138,.14);color:var(--g)}
+.res.D{background:rgba(255,207,92,.13);color:var(--y)}
+.res.L{background:rgba(255,95,87,.13);color:var(--r)}
+.m .who{flex:1;min-width:0}
+.m b{display:block;font-size:14px;font-weight:800}
+.m small{color:var(--mut);font-size:11.5px}
+.score{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:16px;letter-spacing:1px;direction:ltr}
+.del{border:0;background:transparent;color:var(--mut);cursor:pointer;font-size:15px;padding:4px 6px;border-radius:8px}
+.del:hover{color:var(--r);background:rgba(255,95,87,.1)}
+.empty{text-align:center;color:var(--mut);padding:26px 10px;font-size:13px}
+.empty b{display:block;color:var(--txt);font-size:14px;margin-bottom:4px}
+footer{text-align:center;color:var(--mut);font-size:11.5px;margin-top:24px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.form{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="demo-bar"><div class="in"><span>نموذج من أعمال <b>أحمد أيمن</b></span><a href="../index.html">رجوع للبورتفوليو ←</a></div></div>
+
+<div class="wrap">
+  <header>
+    <a class="brand" href="#"><i>FG</i> سجل المباريات</a>
+    <span class="hint">البيانات محفوظة على جهازك</span>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b id="sTotal">0</b><span>مباريات</span></div>
+    <div class="stat w"><b id="sWin">0</b><span>فوز</span></div>
+    <div class="stat d"><b id="sDraw">0</b><span>تعادل</span></div>
+    <div class="stat l"><b id="sLoss">0</b><span>خسارة</span></div>
+  </div>
+
+  <div class="panel">
+    <h2>معدل الفوز <span id="sRate">—</span></h2>
+    <div style="height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden">
+      <div id="barRate" style="height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--g),var(--c));transition:width .5s cubic-bezier(.2,.8,.3,1)"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:12px;color:var(--mut)">
+      <span>الأهداف: <b id="sGf" style="color:var(--txt)">0</b> ليّا · <b id="sGa" style="color:var(--txt)">0</b> عليّا</span>
+      <span>الفارق: <b id="sGd" style="color:var(--txt)">0</b></span>
+    </div>
+    <div style="margin-top:12px;font-size:12px;color:var(--mut)">آخر ٥ مباريات</div>
+    <div class="form5" id="form5"></div>
+  </div>
+
+  <div class="panel">
+    <h2>سجّل مباراة</h2>
+    <form class="form" id="addForm">
+      <div class="field"><label for="opp">الخصم</label><input id="opp" placeholder="مثال: الأهلي" required></div>
+      <div class="field"><label for="gf">أهدافي</label><input id="gf" type="number" min="0" max="99" value="0" required></div>
+      <div class="field"><label for="ga">أهدافهم</label><input id="ga" type="number" min="0" max="99" value="0" required></div>
+      <button class="btn" type="submit">أضف</button>
+    </form>
+  </div>
+
+  <div class="rowtop">
+    <div class="chips" id="chips">
+      <button class="chip on" data-f="all">الكل</button>
+      <button class="chip" data-f="W">فوز</button>
+      <button class="chip" data-f="D">تعادل</button>
+      <button class="chip" data-f="L">خسارة</button>
+    </div>
+    <button class="btn ghost" id="export">تصدير JSON</button>
+  </div>
+
+  <div class="matches" id="matches"></div>
+
+  <footer>نموذج تجريبي — صُمم وبُرمج بواسطة أحمد أيمن · البيانات بتتحفظ في المتصفح</footer>
+</div>
+
+<script>
+const KEY = "aa_matches_v1";
+const $ = s => document.querySelector(s);
+let matches = [], filter = "all";
+
+try { matches = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch(e){ matches = []; }
+
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(matches)); } catch(e){} }
+function result(m){ return m.gf > m.ga ? "W" : m.gf === m.ga ? "D" : "L"; }
+const LABEL = {W:"ف", D:"ت", L:"خ"};
+const WORDS = {W:"فوز", D:"تعادل", L:"خسارة"};
+
+function stats(){
+  const t = matches.length;
+  const w = matches.filter(m=>result(m)==="W").length;
+  const d = matches.filter(m=>result(m)==="D").length;
+  const l = matches.filter(m=>result(m)==="L").length;
+  const gf = matches.reduce((s,m)=>s+ +m.gf,0);
+  const ga = matches.reduce((s,m)=>s+ +m.ga,0);
+  return {t,w,d,l,gf,ga,rate: t? Math.round(w/t*100) : 0};
+}
+
+function renderStats(){
+  const s = stats();
+  $("#sTotal").textContent = s.t; $("#sWin").textContent = s.w;
+  $("#sDraw").textContent = s.d; $("#sLoss").textContent = s.l;
+  $("#sRate").textContent = s.t ? s.rate + "%" : "—";
+  $("#barRate").style.width = s.rate + "%";
+  $("#sGf").textContent = s.gf; $("#sGa").textContent = s.ga;
+  $("#sGd").textContent = (s.gf - s.ga > 0 ? "+" : "") + (s.gf - s.ga);
+  const last = matches.slice(0,5).reverse();
+  $("#form5").innerHTML = last.length
+    ? last.map(m=>`<i class="${result(m)}" title="${WORDS[result(m)]}">${LABEL[result(m)]}</i>`).join("")
+    : '<span style="font-size:11.5px;color:var(--mut)">لسه مفيش مباريات</span>';
+}
+
+function renderList(){
+  const list = matches.filter(m => filter==="all" || result(m)===filter);
+  if(!list.length){
+    $("#matches").innerHTML = `<div class="empty"><b>${matches.length? "مفيش نتايج بالفلتر ده" : "ابدأ بتسجيل أول مباراة"}</b>${matches.length? "جرّب فلتر تاني" : "اكتب اسم الخصم والنتيجة واضغط أضف"}</div>`;
+    return;
+  }
+  $("#matches").innerHTML = list.map((m,i)=>{
+    const r = result(m);
+    const idx = matches.indexOf(m);
+    return `<article class="m">
+      <div class="res ${r}">${LABEL[r]}</div>
+      <div class="who"><b>ضد ${m.opp}</b><small>${WORDS[r]} · ${new Date(m.ts).toLocaleDateString("ar-EG",{day:"numeric",month:"long"})}</small></div>
+      <div class="score">${m.gf} - ${m.ga}</div>
+      <button class="del" data-i="${idx}" aria-label="حذف">✕</button>
+    </article>`;
+  }).join("");
+}
+
+function renderAll(){ renderStats(); renderList(); }
+
+$("#addForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const opp = $("#opp").value.trim();
+  if(!opp) return;
+  matches.unshift({opp, gf:+$("#gf").value||0, ga:+$("#ga").value||0, ts:Date.now()});
+  save(); renderAll();
+  $("#opp").value = ""; $("#gf").value = 0; $("#ga").value = 0;
+  $("#opp").focus();
+});
+
+$("#matches").addEventListener("click", e=>{
+  const b = e.target.closest(".del"); if(!b) return;
+  matches.splice(+b.dataset.i, 1); save(); renderAll();
+});
+
+$("#chips").addEventListener("click", e=>{
+  const b = e.target.closest(".chip"); if(!b) return;
+  filter = b.dataset.f;
+  document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on", c===b));
+  renderList();
+});
+
+$("#export").onclick = ()=>{
+  if(!matches.length) return;
+  const blob = new Blob([JSON.stringify(matches, null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "matches.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+};
+
+// a couple of sample rows on the very first visit so the app never looks empty
+if(!matches.length && !localStorage.getItem("aa_seeded")){
+  matches = [
+    {opp:"النصر", gf:3, ga:1, ts: Date.now()-864e5*2},
+    {opp:"الشباب", gf:2, ga:2, ts: Date.now()-864e5*4},
+    {opp:"الاتحاد", gf:1, ga:0, ts: Date.now()-864e5*6}
+  ];
+  save(); try { localStorage.setItem("aa_seeded","1"); } catch(e){}
+}
+renderAll();
+</script>
+</body>
+</html>
